@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lì Xì Tết 2026 - Nhạc Xuân</title>
+    <style>
+        :root {
+            --red: #d42020;
+            --gold: #f4bb44;
+        }
+
+        body {
+            background-color: #8b0000;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            font-family: 'Arial', sans-serif;
+            overflow: hidden;
+        }
+
+        .envelope-wrapper {
+            position: relative;
+            cursor: pointer;
+            perspective: 1000px;
+        }
+
+        .envelope {
+            width: 180px;
+            height: 260px;
+            background-color: var(--red);
+            border-radius: 0 0 15px 15px;
+            position: relative;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.5);
+            z-index: 1;
+        }
+
+        /* Nắp bao lì xì */
+        .lid {
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 110px;
+            background-color: var(--red);
+            border-radius: 0 0 50% 50%;
+            z-index: 3;
+            transition: 0.6s;
+            transform-origin: top;
+            border-bottom: 2px solid var(--gold);
+        }
+
+        /* Tờ tiền lấp ló bên trong */
+        .card-mini {
+            position: absolute;
+            top: 5px; left: 10px; width: 160px; height: 240px;
+            background: linear-gradient(to bottom, #f4bb44, #fff);
+            z-index: 2;
+            transition: 0.6s;
+            border-radius: 10px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 10px;
+            box-sizing: border-box;
+        }
+
+        /* Khi click mở */
+        .open .lid {
+            transform: rotateX(160deg);
+            z-index: 0;
+        }
+
+        .open .card-mini {
+            transform: translateY(-130px);
+        }
+
+        .guide {
+            position: absolute;
+            bottom: -60px;
+            width: 200px;
+            left: 50%;
+            transform: translateX(-50%);
+            color: var(--gold);
+            text-align: center;
+            font-weight: bold;
+            animation: bounce 1s infinite;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateX(-50%) translateY(0); }
+            50% { transform: translateX(-50%) translateY(-10px); }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="envelope-wrapper" id="lixi">
+        <div class="envelope">
+            <div class="lid"></div>
+            <div class="card-mini">
+                <span style="font-size: 40px;">🧧</span>
+                <p style="font-size: 14px; color: #d42020; font-weight: bold; margin: 10px 0 0;">NHẤN ĐỂ NGHE NHẠC TẾT</p>
+            </div>
+        </div>
+        <p class="guide">BẤM ĐỂ MỞ QUÀ</p>
+    </div>
+
+    <script>
+        const lixi = document.getElementById('lixi');
+
+        lixi.addEventListener('click', function() {
+            // 1. Chạy hiệu ứng mở bao lì xì
+            this.classList.add('open');
+
+            // 2. Đợi 1.2 giây để người dùng thấy tờ tiền bay lên rồi mới mở YouTube
+            setTimeout(() => {
+                // Mở link YouTube Shorts bài nhạc Xuân bạn cung cấp
+                window.open("https://www.youtube.com/shorts/KM_beGLayc8", "_blank");
+                
+                // Reset lại trạng thái để người dùng có thể bấm lại nếu muốn
+                setTimeout(() => {
+                    this.classList.remove('open');
+                }, 2000);
+            }, 1200);
+        });
+    </script>
+</body>
+</html>
